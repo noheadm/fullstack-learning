@@ -27,6 +27,7 @@
     "day8b": "node --test \"exercises/day08/day08.test.mjs\"",
     "docs": "node scripts/docs.mjs",
     "day10": "node --test \"exercises/day10/*.test.mjs\"",
-    "day11": "node --test \"exercises/day11/*.test.mjs\""
+    "day11": "node --test \"exercises/day11/*.test.mjs\"",
+    "day12": "node --test \"exercises/day12/*.test.mjs\""
   }
 }

@@ -4,9 +4,9 @@
  */
 
 export function add(a, b) {
-  throw new Error("add 未实现");
+  return a + b;
 }
 
 export function mul(a, b) {
-  throw new Error("mul 未实现");
+  return a * b;
 }

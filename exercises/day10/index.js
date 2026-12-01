@@ -10,7 +10,13 @@
 export { add, mul } from "./math.js";
 export { formatPrice } from "./format.js";
 
+import { add } from "./math.js";
+import { formatPrice } from "./format.js";
 // TODO: 默认导出 summarize(nums)
 export default function summarize(nums) {
-  throw new Error("summarize 未实现");
+  let total = 0;
+  for (let i = 0; i < nums.length; i++) {
+    total = add(total, nums[i]);
+  }
+  return `合计 ${formatPrice(total)}`;
 }

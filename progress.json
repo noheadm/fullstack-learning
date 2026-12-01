@@ -178,7 +178,7 @@
       "materials": "plan/phase1/day10.md",
       "script": "day10",
       "assertions": 8,
-      "status": "pending"
+      "status": "in-progress"
     },
     {
       "id": "1-11",
@@ -187,7 +187,7 @@
       "materials": "plan/phase1/day11.md",
       "script": "day11",
       "assertions": 10,
-      "status": "pending"
+      "status": "paused"
     },
     {
       "id": "1-9",
@@ -196,7 +196,16 @@
       "materials": "plan/phase1/day09.md",
       "script": "day9",
       "assertions": 9,
-      "status": "in-progress"
+      "status": "done"
+    },
+    {
+      "id": "1-12",
+      "stage": 1,
+      "title": "文本统计报表（读文件 + 统计 + 打印）",
+      "materials": "plan/phase1/day12.md",
+      "script": "day12",
+      "assertions": 8,
+      "status": "pending"
     }
   ]
 }
