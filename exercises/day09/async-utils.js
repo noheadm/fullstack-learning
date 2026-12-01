@@ -5,7 +5,7 @@
 
 /** 等待 ms 毫秒。 */
 export function sleep(ms) {
-  throw new Error("sleep 未实现");
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 /**
@@ -13,7 +13,22 @@ export function sleep(ms) {
  * 必须清理定时器。
  */
 export function withTimeout(promise, ms, message = "timeout") {
-  throw new Error("withTimeout 未实现");
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(message));
+    }, ms);
+
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
 }
 
 /**
@@ -22,7 +37,25 @@ export function withTimeout(promise, ms, message = "timeout") {
  * @param {{ times?: number, delay?: number }} options
  */
 export async function retry(fn, { times = 3, delay = 10 } = {}) {
-  throw new Error("retry 未实现");
+  return new Promise((resolve, reject) => {
+    let attempts = 0;
+
+    const attempt = async () => {
+      try {
+        const result = await fn();
+        resolve(result);
+      } catch (error) {
+        attempts++;
+        if (attempts < times) {
+          setTimeout(attempt, delay);
+        } else {
+          reject(error);
+        }
+      }
+    };
+
+    attempt();
+  });
 }
 
 /**
@@ -32,5 +65,18 @@ export async function retry(fn, { times = 3, delay = 10 } = {}) {
  * @param {(item: any, index: number) => Promise<any>} fn
  */
 export async function mapLimit(items, limit, fn) {
-  throw new Error("mapLimit 未实现");
+  const results = [];
+  let index = 0;
+
+  const worker = async () => {
+    while (index < items.length) {
+      const currentIndex = index++;
+      results[currentIndex] = await fn(items[currentIndex], currentIndex);
+    }
+  };
+
+  const workers = Array.from({ length: limit }, worker);
+  await Promise.all(workers);
+
+  return results;
 }

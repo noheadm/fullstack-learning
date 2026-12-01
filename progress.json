@@ -124,7 +124,7 @@
       "materials": "plan/phase1/day04.md",
       "script": "day4",
       "assertions": 13,
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "1-5",
@@ -133,7 +133,7 @@
       "materials": "plan/phase1/day05.md",
       "script": "day5",
       "assertions": 11,
-      "status": "paused"
+      "status": "done"
     },
     {
       "id": "1-6",
@@ -142,7 +142,7 @@
       "materials": "plan/phase1/day06.md",
       "script": "day6",
       "assertions": 11,
-      "status": "paused"
+      "status": "done"
     },
     {
       "id": "1-7",
@@ -151,7 +151,7 @@
       "materials": "plan/phase1/day07.md",
       "script": "day7",
       "assertions": 14,
-      "status": "paused"
+      "status": "done"
     },
     {
       "id": "1-8a",
@@ -160,7 +160,7 @@
       "materials": "plan/phase1/day08.md",
       "script": "day8a",
       "assertions": 8,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "1-8b",
@@ -169,6 +169,24 @@
       "materials": "plan/phase1/day08.md",
       "script": "day8b",
       "assertions": 12,
+      "status": "done"
+    },
+    {
+      "id": "1-10",
+      "stage": 1,
+      "title": "模块与文件组织（export/import、npm scripts）",
+      "materials": "plan/phase1/day10.md",
+      "script": "day10",
+      "assertions": 8,
+      "status": "pending"
+    },
+    {
+      "id": "1-11",
+      "stage": 1,
+      "title": "错误处理与调试（try/catch、Error、断点）",
+      "materials": "plan/phase1/day11.md",
+      "script": "day11",
+      "assertions": 10,
       "status": "pending"
     },
     {
@@ -178,7 +196,7 @@
       "materials": "plan/phase1/day09.md",
       "script": "day9",
       "assertions": 9,
-      "status": "paused"
+      "status": "in-progress"
     }
   ]
 }

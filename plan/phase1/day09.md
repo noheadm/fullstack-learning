@@ -120,6 +120,32 @@ const results = await Promise.all(ids.map((id) => fetchItem(id)));
 
 ## 5. 错误处理的两个细节
 
+先认识三个关键字（1-11 会细讲，这里够用）：
+
+**`try { } catch (err) { }`**：把可能出错的代码包起来，出错就跳到 `catch`，后面的代码继续跑。
+
+```js
+try {
+  const data = JSON.parse("{坏 JSON");
+} catch (err) {
+  console.log("出错了：", err.message);   // 出错了走这里
+}
+console.log("继续执行");
+```
+
+**`throw new Error("原因")`**：主动抛出一个错误，程序会往上找 `catch`；没人接就停。
+
+```js
+function checkAge(age) {
+  if (age < 0) throw new Error("年龄不能为负");
+  return age;
+}
+
+checkAge(-1);   // 抛出错误，没人接就停
+```
+
+现在看 `await` 的版本：
+
 ```js
 try {
   const data = await load();
@@ -156,6 +182,8 @@ async function f() {
 ---
 
 ## 6. 超时：`race` + `finally` 清理
+
+`race` 不是"让两件事同时跑"，是**同时开跑，第一个到终点的决定结果，其他人不管了**。所以超时的写法是：正常请求和"5 秒后报错"同时开跑，谁先到谁说了算。
 
 ```js
 function withTimeout(promise, ms) {

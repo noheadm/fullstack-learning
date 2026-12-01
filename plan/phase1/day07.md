@@ -517,11 +517,12 @@ class HttpError extends Error {
   }
 }
 
+// try/catch：把可能出错的代码包起来，出错跳到 catch；throw：主动抛错
 try {
   await api.deleteUser(id);
 } catch (e) {
   if (e instanceof HttpError && e.status === 401) redirectToLogin();
-  else throw e;
+  else throw e;   // 接不住的就继续往上抛
 }
 ```
 
