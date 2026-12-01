@@ -10,7 +10,7 @@
 
 **1. `export` 和 `export default` 有什么区别？**
 
-答：export可以有多个，export default是默认导入只能有一个
+答：export 是命名导出，可以有多个，导入时名字必须对上；export default 是默认导出，每个文件只能有一个，导入时名字随便起。
 
 **2. 一个文件里能有两个 `export default` 吗？为什么？**
 
@@ -28,9 +28,9 @@
 
 格式：现象 → 原因 → 怎么改。至少写一条，没有就写"没踩坑"。
 
-- 现象：没踩坑
-  原因：
-  改法：
+- 现象：运行脚本只有后三条没过
+  原因：index.js没有写import
+  改法：添加import
 
 ## 四、我自己验证过的命令
 
@@ -59,7 +59,7 @@
 
 ## 五、自查
 
-- [ ] `npm run day10` 8/8
-- [ ] 三个文件（math.js / format.js / index.js）都是我写的
-- [ ] 上面四个问题都能不看资料答出来
-- [ ] 已 commit 并 push
+- [✅] `npm run day10` 8/8
+- [✅] 三个文件（math.js / format.js / index.js）都是我写的
+- [✅] 上面四个问题都能不看资料答出来
+- [✅] 已 commit 并 push

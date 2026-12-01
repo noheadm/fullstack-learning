@@ -39,5 +39,6 @@ if (queue.length) {
 
 const paused = by("paused");
 if (paused.length) {
-  console.log(`\n已暂停：${paused.length} 项（阶段 1 材料已写好，等阶段 0 结束后再用）`);
+  console.log(`\n已暂停：${paused.length} 项（不欠账，不用补）`);
+  for (const d of paused) console.log(`  ${d.id} · ${d.title}`);
 }
