@@ -16,10 +16,10 @@ const counts = {};
 for (const word of words) {
   counts[word] = (counts[word] ?? 0) + 1;
 }
-
-const top = Object.entries(counts)
+const filtered = Object.entries(counts).filter(([, n]) => n > 1);
+const top = filtered
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 3);
+  .slice(0, 5);
 
 let out = `词频 Top ${top.length}\n`;
 top.forEach(([word, n], i) => {

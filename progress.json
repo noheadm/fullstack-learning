@@ -206,6 +206,15 @@
       "script": "day12",
       "assertions": 8,
       "status": "pending"
+    },
+    {
+      "id": "1-13",
+      "stage": 1,
+      "title": "文件读不到怎么办（try/catch）",
+      "materials": "plan/phase1/day13.md",
+      "script": "day13",
+      "assertions": 6,
+      "status": "pending"
     }
   ]
 }
